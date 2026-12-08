@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CMMTQ – Maestria 2027 · Proposition de réalisation · Chapitre 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{height:100%;background:#0E0C0A;overflow:hidden}
+body{font:32px/1.2 'Public Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#15120F}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;isolation:isolate;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
+h1{font-size:96px;font-weight:600} h2{font-size:64px;font-weight:600} h3{font-size:44px;font-weight:600}
+p,li,h1,h2,h3,td,th{overflow-wrap:break-word;text-wrap:pretty}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{padding:.35em .6em;text-align:left}
+video{display:block}
+#ui{position:fixed;left:0;right:0;bottom:0;padding:14px 20px;display:flex;align-items:center;gap:14px;font:14px/1 'Public Sans',Arial,sans-serif;color:#CFC6BA;background:linear-gradient(0deg,rgba(14,12,10,.85),rgba(14,12,10,0));opacity:0;transition:opacity .4s}
+body.ui #ui{opacity:1}
+#ui button{background:none;border:1px solid #4A3F35;color:#F3EDE4;border-radius:6px;padding:7px 12px;font:inherit;cursor:pointer}
+#ui button:hover{border-color:#D9823F}
+#count{min-width:60px;text-align:center}
+#bar{position:fixed;left:0;bottom:0;height:3px;background:#D9823F;width:0}
+
+
+/* deck.css */
+section { padding:128px; background:#15120F; font-family:'Public Sans', Arial, sans-serif; color:#F3EDE4; display:flex; flex-direction:column; gap:40px; }
+section.alt { background:#221C17; }
+section.accent { background:#D9823F; }
+h1, h2, h3 { font-family:'Oswald', Arial, sans-serif; margin:0; color:#F3EDE4; font-weight:600; text-transform:uppercase; letter-spacing:0.01em; }
+h1 { font-size:160px; line-height:0.95; font-weight:700; }
+h2 { font-size:88px; line-height:1.02; }
+h3 { font-size:40px; line-height:1.1; }
+p { font-size:30px; line-height:1.45; margin:0; color:#CFC6BA; }
+.small { font-size:24px; line-height:1.45; }
+.eyebrow { font-family:'Public Sans', Arial, sans-serif; font-size:24px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#D9823F; margin:0; }
+.lead { font-size:40px; line-height:1.35; color:#F3EDE4; }
+.head { display:flex; flex-direction:column; gap:20px; }
+.accent h1, .accent h2, .accent h3, .accent .lead { color:#15120F; }
+.accent p { color:#2B2118; }
+.accent .eyebrow { color:#15120F; }
+.bg { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; background:#2A231D; }
+.shade { position:absolute; left:0; top:0; width:1920px; height:1080px; background:linear-gradient(90deg, rgba(21,18,15,0.92) 0%, rgba(21,18,15,0.7) 45%, rgba(21,18,15,0.15) 100%); }
+.shade-up { position:absolute; left:0; top:0; width:1920px; height:1080px; background:linear-gradient(0deg, rgba(21,18,15,0.95) 0%, rgba(21,18,15,0.55) 50%, rgba(21,18,15,0.25) 100%); }
+.ph { background:#2A231D; object-fit:cover; display:block; border-radius:4px; }
+.rule { width:120px; height:6px; background:#D9823F; }
+.ref { font-size:24px; color:#9C9388; }
+.ref a { color:#D9823F; }
+.grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:56px; }
+.col { display:flex; flex-direction:column; gap:20px; border-top:4px solid #D9823F; padding-top:32px; }
+.num { font-family:'Oswald', Arial, sans-serif; font-size:40px; font-weight:500; color:#D9823F; margin:0; }
+.quote { font-family:'Oswald', Arial, sans-serif; font-size:72px; line-height:1.15; font-weight:500; color:#F3EDE4; text-transform:none; margin:0; }
+.cite { font-size:28px; color:#CFC6BA; }
+.cite b { color:#F3EDE4; }
+.budget { width:1664px; border-collapse:collapse; }
+.budget th, .budget td { font-family:'Public Sans', Arial, sans-serif; font-size:24px; line-height:1.4; padding:14px 20px; text-align:right; border-bottom:1px solid #3A3129; color:#CFC6BA; }
+.budget th { font-weight:600; color:#F3EDE4; border-bottom:2px solid #6E655B; }
+.budget th.pick { color:#D9823F; }
+.budget td:first-child, .budget th:first-child { text-align:left; width:620px; padding-left:0; }
+.budget tr.total td { font-weight:600; color:#F3EDE4; border-top:2px solid #D9823F; border-bottom:none; }
+.rise { animation:rise 0.7s ease-out both; }
+.fade { animation:fadein 1.2s ease-out both; }
+.d1 { animation-delay:0.15s; } .d2 { animation-delay:0.3s; } .d3 { animation-delay:0.45s; } .d4 { animation-delay:0.6s; } .d5 { animation-delay:0.75s; }
+@keyframes rise { from { opacity:0; transform:translateY(28px); } }
+@keyframes fadein { from { opacity:0; } }
+
+#stage>section{position:absolute}
+#stage a{pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="stage">
+<section data-dur="8" id="cover" style="justify-content:flex-end; gap:32px;" data-transition="fade">
+<video class="bg fade" src="media/f51f492bc36e63c084b0ab81cc19c907.mp4" poster="media/51f58278b0af211d6d2e74bf2159d508.jpg" muted loop playsinline preload="auto" aria-label="Vidéo en boucle : une meuleuse projette des gerbes d’étincelles orangées sur une pièce de métal, dans un atelier sombre (référence : What Is Your Raison D’être!?, FrameSet)"></video>
+<div class="shade"></div>
+<img class="fade d3" src="media/fb53e8a9bc75f64e54e5c50aa352dda6.png" alt="Logo CMMTQ" style="position:absolute; left:1552px; top:112px; width:240px; height:81px; object-fit:contain;">
+<p class="eyebrow rise d1" style="position:relative;">Proposition de réalisation · Capsules lauréats</p>
+<h1 class="rise d2" style="position:relative;">Maestria<br>2027</h1>
+<p class="lead rise d3" style="position:relative; width:1100px;">Onze capsules pour faire rayonner les lauréats et leurs projets.</p>
+<p class="small rise d4" style="position:relative;">Chapitre 2 Productions · Préparé pour Gilbert Vallières-Léveillée, CMMTQ · Décembre 2026</p>
+</section>
+<section data-dur="9" id="cap" style="justify-content:center;">
+<video class="bg fade" src="media/910619709c935dcb297daea3f1cd29fe.mp4" poster="media/a9aa121f19ec1fb21100702112b086cf.jpg" muted loop playsinline preload="auto" aria-label="Vidéo en boucle, trois plans enchaînés : un travailleur barbu au casque blanc regarde au loin sur fond noir, un gros plan de profil sous un casque, puis un travailleur aux lunettes de sécurité dans la pénombre (références : Corporate Film, Toct et Work Worthy of Reverence, FrameSet)"></video>
+<div class="shade"></div>
+<p class="eyebrow rise d1" style="position:relative;">Notre cap</p>
+<h2 class="rise d2" style="position:relative; width:1180px;">Ce qu’on ne voit jamais dans un bâtiment, on va enfin le montrer.</h2>
+<div class="rule rise d3" style="position:relative;"></div>
+<p class="lead rise d4" style="position:relative; width:1000px;">11 capsules d’environ 1 min 30, une par prix remis au congrès, pour l’infolettre et les réseaux sociaux.</p>
+</section>
+<section data-dur="12" id="heros" class="alt" style="flex-direction:row; gap:96px; align-items:center;">
+<div style="flex:1; display:flex; flex-direction:column; gap:32px;">
+<div class="head rise d1">
+<p class="eyebrow">Un lauréat type · Maestria 2026, petit bâtiment – plomberie</p>
+<h2>Budget Drain</h2>
+</div>
+<div style="display:flex; flex-direction:column; gap:14px;" class="rise d2">
+<p class="lead">Une clinique dentaire. Un tuyau cassé sous la dalle.</p>
+<p class="lead">Plusieurs plombiers avaient soumissionné, sans pouvoir le faire.</p>
+<p class="lead">Budget Drain l’a réparé en une journée, sans casser le plancher.</p>
+<p class="lead" style="color:#D9823F;">La clinique rouvrait le lendemain.</p>
+</div>
+<p class="cite rise d3">« On l’a fait dans une journée, la réouverture le lendemain. » <b>Sylvain Bertrand</b>, Budget Drain</p>
+</div>
+<div class="rise d2" style="position:relative; width:640px; height:800px;">
+<img class="ph" src="media/69e386dbaa8af865a7939e06e4810510.jpg" style="width:640px; height:800px; object-fit:cover;" alt="Sylvain Bertrand, Budget Drain, souriant au gala Maestria 2026, chemise blanche et cravate, trophée à la main (image tirée des rushs Chapitre 2)">
+<div style="position:absolute; left:0; top:0; width:640px; height:800px; background:rgba(21,18,15,0.3); border-radius:4px;"></div>
+</div>
+</section>
+<section data-dur="10" id="ton" style="justify-content:space-between;">
+<video class="bg fade" src="media/5ba24190602d6f77d69ea13a6d2a93c3.mp4" poster="media/4c4d50ae57d2fff0ccd04ba30dcb278a.jpg" muted loop playsinline preload="auto" aria-label="Vidéo en boucle : une main décroche une pince d’un mur d’outils dans un atelier, puis fondu vers des tuyaux et des volants de vannes dans une salle mécanique sombre (références : Tashengeldfirma et J1 the New Taycan, FrameSet)"></video>
+<div class="shade-up"></div>
+<div class="head rise d1" style="position:relative;">
+<p class="eyebrow">Ton et style</p>
+<h2>Chaleureux. Précis. Fier.</h2>
+</div>
+<div class="grid3" style="position:relative;">
+<div class="col rise d2"><h3>Chaleureux</h3><p>Des gens avant des logos. Une lumière chaude, et le temps d’écouter.</p></div>
+<div class="col rise d3"><h3>Précis</h3><p>Les bons détails : la contrainte, la solution, le chiffre qui compte, montrés avec les images du lauréat.</p></div>
+<div class="col rise d4"><h3>Fier</h3><p>On termine sur ce que le lauréat a accompli, dans ses mots. Le spectateur comprend pourquoi le prix est mérité.</p></div>
+</div>
+</section>
+<section data-dur="9" id="moodboard" class="alt" style="gap:32px;">
+<div class="head rise d1">
+<p class="eyebrow">Univers visuel</p>
+<h2>Sombre, chaud, de près</h2>
+</div>
+<div class="fade d2" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
+<img class="ph" src="media/72a08c69e3262dabea467ec37cee7259.jpg" style="width:401px; height:280px;" alt="Flamme de chalumeau sur un tuyau (Legends Anthem)">
+<img class="ph" src="media/5faeefe18f85f72338a1e65d6329485f.jpg" style="width:401px; height:280px;" alt="Portrait d’un artisan en casquette (Triumph)">
+<img class="ph" src="media/0129c334d5de092564f330fb65625370.jpg" style="width:401px; height:280px;" alt="Entrevue assise dans un décor éclairé (Excellence in Theatre Education)">
+<video class="ph" src="media/c42635d0951883150c6fb3c8302b0bce.mp4" poster="media/4bc658116b713a6dfa2601681f8dedda.jpg" muted loop playsinline preload="auto" style="width:401px; height:280px; object-fit:cover;" aria-label="Vidéo en boucle : tuyaux et volants de vannes dans une salle mécanique sombre (J1 the New Taycan)"></video>
+<img class="ph" src="media/adf85a80ac5217e55cf3e1adc8a3e568.jpg" style="width:401px; height:280px;" alt="Manomètre en gros plan (Not Built For Easy)">
+<img class="ph" src="media/7e92be04d9ea2050cb6b6820e8e6732f.jpg" style="width:401px; height:280px;" alt="Cartes alignées sur une table (Nigerwat)">
+<img class="ph" src="media/a6c8f57090e26fc3306eafb1414bf2d4.jpg" style="width:401px; height:280px;" alt="Équipe de chantier, lumière chaude (Sweet Caroline)">
+<img class="ph" src="media/922fb69cf4b319593091165f5046a057.jpg" style="width:401px; height:280px;" alt="Public qui applaudit (1800 Detalles)">
+</div>
+<p class="ref rise d3">Références d’ambiance (FrameSet). Dans les capsules : les entrevues en studio et les images fournies par les lauréats.</p>
+</section>
+<section data-dur="12" id="dispositif" style="gap:28px;">
+<div style="display:flex; gap:80px; align-items:flex-start;">
+<div class="head rise d1" style="width:720px;">
+<p class="eyebrow">Le dispositif</p>
+<h2>Les cartes du jury</h2>
+</div>
+<div class="rise d2" style="flex:1; display:flex; flex-direction:column; gap:10px;">
+<p style="color:#F3EDE4;">Sur la table, les critères de sa catégorie. Le lauréat retourne une carte à la fois et raconte.</p>
+<p class="small"><b style="color:#F3EDE4;">Ça explique les prix :</b> le public voit sur quoi le jury a jugé.</p>
+<p class="small"><b style="color:#F3EDE4;">Ça met à l’aise :</b> on parle à un objet, pas à la caméra.</p>
+<p class="small"><b style="color:#F3EDE4;">Ça signe la série :</b> même table, même geste, 11 histoires.</p>
+</div>
+</div>
+<video class="ph fade d2" src="media/0a453adb7227ccb055f45ab2e5dff99b.mp4" poster="media/063586771aa439afec4c68937da9e8ec.jpg" muted loop playsinline preload="auto" style="width:1664px; height:460px;" aria-label="Vidéo, vue de dessus : cinq cartes illustrées sur une table de chêne ; la quatrième montre son dos au logo CMMTQ, puis une main la retourne et révèle un plan plié en origami (Design)"></video>
+<div class="rise d3" style="position:relative; width:1664px; height:72px;">
+<div style="position:absolute; left:51px; top:0; width:260px; text-align:center;"><p class="num" style="font-size:32px; line-height:1.1;">30 %</p><p class="small" style="color:#F3EDE4;">Défis</p></div>
+<div style="position:absolute; left:351px; top:0; width:260px; text-align:center;"><p class="num" style="font-size:32px; line-height:1.1;">25 %</p><p class="small" style="color:#F3EDE4;">Environnement</p></div>
+<div style="position:absolute; left:652px; top:0; width:260px; text-align:center;"><p class="num" style="font-size:32px; line-height:1.1;">15 %</p><p class="small" style="color:#F3EDE4;">Technologie</p></div>
+<div style="position:absolute; left:956px; top:0; width:260px; text-align:center;"><p class="num" style="font-size:32px; line-height:1.1;">15 %</p><p class="small" style="color:#F3EDE4;">Design</p></div>
+<div style="position:absolute; left:1262px; top:0; width:260px; text-align:center;"><p class="num" style="font-size:32px; line-height:1.1;">15 %</p><p class="small" style="color:#F3EDE4;">Innovation</p></div>
+</div>
+</section>
+<section data-dur="12" id="arc" class="alt">
+<div class="head rise d1">
+<p class="eyebrow">Arc narratif · 1 min 30</p>
+<h2>Cinq temps, une question chacun</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:40px;">
+<div class="col rise d1"><p class="num">0:00</p><h3>Amorce</h3><p class="small">La phrase la plus forte du lauréat, sans contexte.</p><p class="small" style="color:#F3EDE4;"><i>« À quel moment avez-vous su que ce projet serait différent? »</i></p></div>
+<div class="col rise d2"><p class="num">0:08</p><h3>Carton</h3><p class="small">La première carte se retourne : prix, entreprise, région.</p></div>
+<div class="col rise d3"><p class="num">0:15</p><h3>Le défi</h3><p class="small">Le problème raconté par l’équipe, avec ses photos et vidéos.</p><p class="small" style="color:#F3EDE4;"><i>« Qu’est-ce qui rendait ce chantier si difficile? »</i></p></div>
+<div class="col rise d4"><p class="num">0:55</p><h3>Pourquoi ils ont gagné</h3><p class="small">Une carte par critère, illustrée par le projet.</p><p class="small" style="color:#F3EDE4;"><i>« Qu’avez-vous fait que personne n’avait essayé? »</i></p></div>
+<div class="col rise d5"><p class="num">1:20</p><h3>Clôture</h3><p class="small">La même question pour les 11 lauréats.</p><p class="small" style="color:#F3EDE4;"><i>« Qu’est-ce qui vous rend le plus fier? »</i></p></div>
+</div>
+<p class="ref" style="margin-top:auto;">Minutages indicatifs. Questions de départ, à affiner avec Cédric lors des pré-entrevues.</p>
+</section>
+<section data-dur="13" id="rythme">
+<div class="head rise d1">
+<p class="eyebrow">Rythme et son</p>
+<h2>Vite, posé, puis ça monte</h2>
+</div>
+<div class="grid3" style="gap:40px;">
+<div class="rise d2" style="display:flex; flex-direction:column; gap:20px;">
+<img class="ph" src="media/c6bd7dfbb29bc1a8616d0dd58520ea05.jpg" style="width:528px; height:300px; object-fit:cover;" alt="Image coupée en diagonale : à gauche, un visage barbu en très gros plan (référence : Triumph) ; à droite, une femme interviewée, assise dans un studio sombre (référence : Excellence in Theatre Education)">
+<p class="num">L’ouverture · 0:00</p>
+<p class="small">La phrase choc du lauréat en très gros plan, puis l’entrevue s’installe en studio, avec un titre à l’écran. Musique pulsée.</p>
+</div>
+<div class="rise d3" style="display:flex; flex-direction:column; gap:20px;">
+<video class="ph" src="media/d08f78ec39d768ec75011c01ef4b7fbb.mp4" poster="media/8369f68b70887bb7851ac77da3ddd517.jpg" muted loop playsinline preload="auto" style="width:528px; height:300px; object-fit:cover;" aria-label="Vidéo coupée en diagonale : à gauche, l’animation en pictogrammes Budget Drain (fauteuil de dentiste, dalle, tuyau qui fuit puis tuyau de cuivre neuf) ; à droite, une main retourne la carte du jury Design, du logo CMMTQ au plan plié en origami"></video>
+<p class="num">Le cœur · 0:15</p>
+<p class="small">L’entrevue et les images du lauréat. Une carte se retourne pour chaque critère et des pictogrammes animés expliquent le défi. Musique discrète.</p>
+</div>
+<div class="rise d4" style="display:flex; flex-direction:column; gap:20px;">
+<img class="ph" src="media/a6c8f57090e26fc3306eafb1414bf2d4.jpg" style="width:528px; height:300px;" alt="Équipe réunie, lumière chaude, comme une photo d’équipe fournie par l’entreprise (référence : Sweet Caroline, FrameSet)">
+<p class="num">La fin · 1:20</p>
+<p class="small">La réponse à la question signature, sur une photo de l’équipe. La musique monte jusqu’au carton Maestria.</p>
+</div>
+</div>
+<p class="ref" style="margin-top:auto;">Matière première : les entrevues en studio et les images fournies par les entreprises, sans tournage sur les chantiers. Pistes musicales proposées à l’étape suivante.</p>
+</section>
+<section data-dur="10" id="captation" class="alt" style="flex-direction:row; gap:96px; align-items:center;">
+<img class="rise d1" src="media/d45f2f5a665321997ee24dff4856a9fd.png" style="width:768px; height:824px; object-fit:cover;" alt="Façade du siège de la CMMTQ avec son logo, bâtiment en pierre grise, coupée en diagonale à droite">
+<div style="flex:1; display:flex; flex-direction:column; gap:40px;">
+<div class="head rise d1">
+<p class="eyebrow">Approche de captation</p>
+<h2>Un plateau, deux jours, onze histoires</h2>
+</div>
+<div class="rise d2" style="display:flex; flex-direction:column; gap:8px;"><h3 style="font-size:32px;">Votre salle de formation</h3><p class="small">Un décor signature monté pour deux jours : même fond, même lumière pour chaque lauréat. Petites et grandes entreprises sur un pied d’égalité.</p></div>
+<div class="rise d3" style="display:flex; flex-direction:column; gap:8px;"><h3 style="font-size:32px;">Deux angles</h3><p class="small">Un plan large sur la table et les cartes, un plan serré sur le visage.</p></div>
+<div class="rise d4" style="display:flex; flex-direction:column; gap:8px;"><h3 style="font-size:32px;">Les images des lauréats</h3><p class="small">Photos et vidéos de leurs projets, demandées dès le formulaire de candidature, intégrées dans des gabarits animés : avant / après, chiffre clé.</p></div>
+</div>
+</section>
+<section data-dur="8" id="equipe">
+<div class="head rise d1">
+<p class="eyebrow">L’équipe proposée</p>
+<h2>Petite équipe, mêmes visages</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:48px;">
+<div class="col rise d2"><h3>Patrick Saad</h3><p class="small">Production et réalisation · Chapitre 2 Productions</p></div>
+<div class="col rise d3"><h3>Cédric Gavillet</h3><p class="small">Stratégie éditoriale, pré-entrevues et direction d’entrevues</p></div>
+<div class="col rise d4"><h3>Direction photo</h3><p class="small">À confirmer</p></div>
+<div class="col rise d5"><h3>Motion design</h3><p class="small">Direction artistique et gabarits animés de la série</p></div>
+</div>
+<p class="lead rise d5" style="margin-top:auto; width:1300px;">Les lauréats retrouvent les mêmes personnes de la pré-entrevue au tournage. Ça compte pour des gens qui ne sont pas habitués à la caméra.</p>
+</section>
+<section data-dur="12" id="options" class="alt">
+<div class="head rise d1">
+<p class="eyebrow">Trois façons de la produire</p>
+<h2>Options et budget</h2>
+</div>
+<div class="grid3" style="gap:32px; align-items:stretch;">
+<div class="rise d2" style="border:2px solid #4A3F35; border-radius:8px; padding:40px; display:flex; flex-direction:column; gap:20px;">
+<p class="eyebrow" style="color:#9C9388;">Option 1</p>
+<h3>Simple</h3>
+<p class="small">L’entrevue et les images du lauréat, avec titres et sous-titres en grand format, sans animation ni dispositif.</p>
+<div style="margin-top:auto; display:flex; flex-direction:column; gap:4px;"><p class="num" style="color:#F3EDE4;">18 200 – 18 800 $</p><p class="small">≈ 1 650 à 1 700 $ par capsule</p></div>
+</div>
+<div class="rise d3" style="background:#D9823F; border-radius:8px; padding:40px; display:flex; flex-direction:column; gap:20px;">
+<p class="eyebrow" style="color:#15120F;">Option 2 · Celle qu’on vous présente</p>
+<h3 style="color:#15120F;">Fil conducteur créatif</h3>
+<p class="small" style="color:#2B2118;">Les cartes du jury, un décor signature et des gabarits animés conçus pour toute la série.</p>
+<div style="margin-top:auto; display:flex; flex-direction:column; gap:4px;"><p class="num" style="color:#15120F;">29 600 – 31 800 $</p><p class="small" style="color:#2B2118;">≈ 2 700 à 2 900 $ par capsule</p></div>
+</div>
+<div class="rise d4" style="border:2px solid #4A3F35; border-radius:8px; padding:40px; display:flex; flex-direction:column; gap:20px;">
+<p class="eyebrow" style="color:#9C9388;">Option 3</p>
+<h3>Animations sur mesure</h3>
+<p class="small">De courtes animations illustrées racontent le moment clé de chaque projet. Aucune capsule n’a les mêmes.</p>
+<div style="margin-top:auto; display:flex; flex-direction:column; gap:4px;"><p class="num" style="color:#F3EDE4;">34 900 – 38 800 $</p><p class="small">≈ 3 170 à 3 525 $ par capsule</p></div>
+</div>
+</div>
+<p class="ref" style="margin-top:auto;">Dans les trois options : entrevues préparées et menées par Cédric Gavillet, 2 jours de tournage, 2 rondes de révisions. Taxes en sus. Fourchettes préliminaires, à préciser selon le concept retenu.</p>
+</section>
+<section data-dur="10" id="anim-style" class="alt">
+<div class="head rise d1">
+<p class="eyebrow">Option 2 · Le style d’animation</p>
+<h2>Des pictogrammes simples, qui bougent</h2>
+</div>
+<div class="fade d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:40px;">
+<video class="ph" src="media/eaa6206ef492a2294e8343f4c1a61ecd.mp4" poster="media/c078223aa0371aaf861ac8b3ced89fcf.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait vert sur fond vert pâle : Big Ben se dessine"></video>
+<video class="ph" src="media/378cff4dbefc3c7ece91e7f429ad4132.mp4" poster="media/6515f1d330d0d893b5c705466cf1acc1.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait orange sur fond crème : la tour de Pise"></video>
+<video class="ph" src="media/e758bc23fe86b065b3557dd17a239ddd.mp4" poster="media/184ef869219f2f2e8bbd1d8700e2b925.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait violet sur fond lilas : une tour élancée"></video>
+</div>
+<p class="rise d3" style="width:1400px;">Un trait, deux couleurs, des gestes courts. Une banque de pictogrammes réutilisables d’une capsule à l’autre, dans les couleurs CMMTQ.</p>
+<p class="ref rise d4" style="margin-top:auto;">Exemples de style : pictogrammes animés publiés sur Dribbble. Références seulement.</p>
+</section>
+<section data-dur="15" id="anim-complexe">
+<div style="display:flex; gap:96px; align-items:center; flex:1;">
+<div class="head rise d1" style="flex:1;">
+<p class="eyebrow">Pour aller plus loin · Option 3</p>
+<h2>Jusqu’où l’animation peut aller</h2>
+<p>Un exemple d’animation plus poussée, conçue par le motion designer de notre équipe : des décors, des transitions et des objets qui s’animent pour raconter un conseil en quelques secondes.</p>
+<p class="small">Pour Maestria, on resterait plus simple : ce niveau de détail demande plus de temps, donc plus de budget. C’est surtout pour montrer ce qu’un motion designer peut faire.</p>
+<p class="ref">Extrait de 14 secondes, en boucle et sans son. Énergir, « Petits conseils, gros impact : Inondation ». <a href="https://www.instagram.com/energir/reel/DXNG5XQAARF/" target="_blank" rel="noopener">Voir la vidéo complète sur Instagram</a></p>
+</div>
+<video class="ph fade d2" src="media/8137b267d96051c971b07d91adea0192.mp4" poster="media/993f4643c7d0a111e954cc2c96936858.jpg" muted loop playsinline preload="auto" style="width:463px; height:824px; object-fit:cover; border-radius:12px;" aria-label="Animation verticale au trait bleu pour Énergir : un clapet antiretour avec un tuyau où circulent des débris, puis d’autres pictogrammes de la maison"></video>
+</div>
+</section>
+<section data-dur="14" id="budget">
+<div class="head rise d1">
+<p class="eyebrow">Budget</p>
+<h2>Le détail, poste par poste</h2>
+</div>
+<table class="budget rise d2">
+<tr><th>Poste</th><th>Option 1 · Simple</th><th class="pick">Option 2 · Fil conducteur</th><th>Option 3 · Animations</th></tr>
+<tr><td>Préproduction</td><td>1 700 $</td><td>1 700 $</td><td>1 700 $</td></tr>
+<tr><td>Décor et direction artistique</td><td>Non inclus</td><td>3 000 $</td><td>1 750 $</td></tr>
+<tr><td>Tournage · 2 jours en studio</td><td>4 500 $</td><td>4 500 $</td><td>4 500 $</td></tr>
+<tr><td>Postproduction · 11 capsules</td><td>8 000 $</td><td>8 000 $</td><td>9 650 $</td></tr>
+<tr><td>Entrevues et stratégie éditoriale · Cédric Gavillet</td><td>4 000 – 4 600 $</td><td>5 800 – 6 300 $</td><td>6 500 – 8 000 $</td></tr>
+<tr><td>Motion design</td><td>Non inclus</td><td>6 600 – 8 300 $</td><td>10 800 – 13 200 $</td></tr>
+<tr class="total"><td>Total</td><td>18 200 – 18 800 $</td><td>29 600 – 31 800 $</td><td>34 900 – 38 800 $</td></tr>
+</table>
+<p class="ref rise d3" style="margin-top:auto;">Taxes en sus. Fourchettes préliminaires, à préciser selon le concept retenu.</p>
+</section>
+<section data-dur="12" id="echeancier">
+<div class="head rise d1">
+<p class="eyebrow">Échéancier</p>
+<h2>De l’entente à la diffusion</h2>
+</div>
+<div style="display:grid; grid-template-columns:repeat(6, 1fr); gap:28px;">
+<div class="rise d1" style="border-top:4px solid #6E655B; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">Janv. – fév. 2027</p><p class="small">Choix de l’option et entente</p></div>
+<div class="rise d1" style="border-top:4px solid #6E655B; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">Printemps 2027</p><p class="small">Concept de série, cartes et décor</p></div>
+<div class="rise d2" style="border-top:4px solid #6E655B; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">Candidatures</p><p class="small">Le formulaire demande des photos et vidéos du projet</p></div>
+<div class="rise d2" style="border-top:4px solid #D9823F; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">16 – 18 sept. 2027</p><p class="small">Congrès; lauréats dévoilés le 18</p></div>
+<div class="rise d3" style="border-top:4px solid #F3EDE4; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">Fin sept. – oct.</p><p class="small">Tournage : 2 jours dans votre salle de formation</p></div>
+<div class="rise d4" style="border-top:4px solid #F3EDE4; padding-top:24px; display:flex; flex-direction:column; gap:12px;"><p class="eyebrow">Oct. – nov.</p><p class="small">Première capsule en ligne environ un mois après le congrès, puis diffusion échelonnée</p></div>
+</div>
+<div class="rise d5" style="margin-top:auto; display:flex; flex-direction:column; gap:20px; border-top:2px solid #3A3129; padding-top:32px;">
+<h3 style="font-size:32px;">Prochaines étapes</h3>
+<div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:28px;">
+<p class="small"><b style="color:#D9823F;">1.</b> Choisir l’option, ou une combinaison.</p>
+<p class="small"><b style="color:#D9823F;">2.</b> Nous indiquer votre enveloppe budgétaire 2027.</p>
+<p class="small"><b style="color:#D9823F;">3.</b> Prévoir la demande d’images dans le formulaire.</p>
+<p class="small"><b style="color:#D9823F;">4.</b> Nous envoyer des photos de la salle de formation.</p>
+</div>
+</div>
+</section>
+<section data-dur="10" id="fin" class="accent" style="justify-content:center; gap:48px;">
+<p class="eyebrow rise d1">Le mot de la fin, par un lauréat 2026</p>
+<p class="quote rise d2" style="color:#15120F; width:1500px;">« On monte tous ensemble sur scène pour montrer que c’est un succès collectif, pas individuel. »</p>
+<div class="rise d3" style="display:flex; flex-direction:column; gap:4px;">
+<p class="lead" style="font-weight:600;">Denis Beauchamp</p>
+<p class="small" style="color:#2B2118;">Beauchamp Babin et associés · Lauréat Maestria 2026, petit bâtiment – chauffage</p>
+</div>
+</section>
+</div>
+<div id="ui"><button id="prev" aria-label="Diapositive précédente">←</button><button id="pp">❚❚ Pause</button><button id="next" aria-label="Diapositive suivante">→</button><span id="count"></span><span style="flex:1"></span><span>Défilement automatique · flèches pour naviguer · F plein écran</span><button id="fs">Plein écran</button></div>
+<div id="bar"></div>
+<script>
+const S=[...document.querySelectorAll('#stage>section')];let i=0,t=null,paused=false,start=0,left=0;
+const stage=document.getElementById('stage'),bar=document.getElementById('bar'),cnt=document.getElementById('count'),pb=document.getElementById('pp');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+addEventListener('resize',fit);fit();
+S.forEach(s=>{let flow=false;[...s.children].forEach(c=>{const st=getComputedStyle(c);if(st.position==='absolute'&&!flow)c.style.zIndex='-1';if(st.position!=='absolute')flow=true;});
+ s.querySelectorAll('*').forEach(c=>{const p=c.parentElement;if(p&&getComputedStyle(p).display==='flex'&&getComputedStyle(p).flexDirection==='column'&&parseFloat(getComputedStyle(c).flexGrow)>0)c.style.minHeight='0'})});
+function replay(s){s.querySelectorAll('.rise,.fade').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});}
+function show(n){S[i].classList.remove('on');S[i].querySelectorAll('video').forEach(v=>setTimeout(()=>v.pause(),800));
+ i=(n+S.length)%S.length;const s=S[i];replay(s);s.classList.add('on');s.querySelectorAll('video').forEach(v=>{v.currentTime=0;v.play().catch(()=>{})});
+ cnt.textContent=(i+1)+' / '+S.length;left=(+s.dataset.dur||10)*1000;arm();}
+function arm(){clearTimeout(t);if(paused){bar.style.transition='none';return;}start=Date.now();t=setTimeout(()=>show(i+1),left);
+ const d=+S[i].dataset.dur*1000;bar.style.transition='none';bar.style.width=((d-left)/d*100)+'%';void bar.offsetWidth;bar.style.transition=`width ${left}ms linear`;bar.style.width='100%';}
+function toggle(){paused=!paused;if(paused){clearTimeout(t);left-=Date.now()-start;const w=getComputedStyle(bar).width;bar.style.transition='none';bar.style.width=w;pb.textContent='▶ Lecture';}else{pb.textContent='❚❚ Pause';arm();}}
+document.getElementById('prev').onclick=()=>{paused=false;pb.textContent='❚❚ Pause';show(i-1)};
+document.getElementById('next').onclick=()=>{paused=false;pb.textContent='❚❚ Pause';show(i+1)};
+pb.onclick=toggle;
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){document.getElementById('next').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){document.getElementById('prev').click()}else if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='f'){document.getElementById('fs').click()}});
+let hide;addEventListener('mousemove',()=>{document.body.classList.add('ui');clearTimeout(hide);hide=setTimeout(()=>document.body.classList.remove('ui'),2500)});
+S.forEach(s=>s.querySelectorAll('video').forEach(v=>v.pause()));
+document.fonts.ready.then(()=>{S[0].classList.remove('on');i=0;show(0)});
+</script>
+</body>
+</html>

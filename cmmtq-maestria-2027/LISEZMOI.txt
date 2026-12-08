@@ -1,0 +1,10 @@
+CMMTQ – Maestria 2027 · version web en boucle (Chapitre 2)
+
+Mise en ligne : déposer le dossier « cmmtq-maestria-2027 » tel quel sur le site
+(ex. chapitre2.ca/cmmtq-maestria-2027/). L'adresse à envoyer est celle du dossier.
+Ne pas renommer ni déplacer les fichiers du dossier « media ».
+
+Lecture : défilement automatique en boucle (environ 3 minutes par tour).
+Flèches gauche/droite : naviguer · Espace : pause · F : plein écran.
+Les polices se chargent depuis Google Fonts (connexion Internet requise).
+Durée de chaque diapo : attribut data-dur (en secondes) dans index.html.
