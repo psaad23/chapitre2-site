@@ -2,7 +2,7 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CMMTQ – Maestria 2027 · Proposition de réalisation · Chapitre 2</title>
@@ -12,7 +12,7 @@
 *{margin:0;box-sizing:border-box}
 html,body{height:100%;background:#0E0C0A;overflow:hidden}
 body{font:32px/1.2 'Public Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#15120F}
+#stage{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#15120F}
 #stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;isolation:isolate;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s}
 #stage>section.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s}
 h1{font-size:96px;font-weight:600} h2{font-size:64px;font-weight:600} h3{font-size:44px;font-weight:600}
@@ -36,6 +36,21 @@ body.ui #ui{opacity:1}
 #lb .x:hover{border-color:#D9823F}
 #lb .alt{position:fixed;bottom:22px;left:0;right:0;text-align:center;font:14px 'Public Sans',Arial,sans-serif}
 #lb .alt a{color:#CFC6BA}
+body.portrait #stage>section{width:720px;height:1280px;padding:72px 48px 96px!important;gap:28px!important}
+body.portrait #stage h1{font-size:108px!important;line-height:.98!important}
+body.portrait #stage h2{font-size:58px!important;line-height:1.05!important}
+body.portrait #stage h3{font-size:34px!important}
+body.portrait #stage p{font-size:26px}
+body.portrait #stage .lead{font-size:32px!important}
+body.portrait #stage .quote{font-size:44px!important}
+body.portrait #stage .small,body.portrait #stage .ref,body.portrait #stage .cite{font-size:22px!important}
+body.portrait #stage .eyebrow{font-size:19px!important;letter-spacing:.1em}
+body.portrait #stage .shade{background:linear-gradient(0deg,rgba(21,18,15,.96) 0%,rgba(21,18,15,.7) 55%,rgba(21,18,15,.25) 100%)!important}
+body.portrait #stage .budget th,body.portrait #stage .budget td{font-size:19px!important;padding:10px 6px!important}
+body.portrait #stage .budget td:first-child,body.portrait #stage .budget th:first-child{width:auto!important}
+body.portrait #help{display:none}
+body.portrait #ui{padding:12px 12px calc(12px + env(safe-area-inset-bottom));gap:10px;font-size:15px}
+body.portrait #ui button{padding:10px 14px}
 
 /* deck.css */
 section { padding:128px; background:#15120F; font-family:'Public Sans', Arial, sans-serif; color:#F3EDE4; display:flex; flex-direction:column; gap:40px; }
@@ -358,13 +373,12 @@ p { font-size:30px; line-height:1.45; margin:0; color:#CFC6BA; }
 </div>
 </section>
 </div>
-<div id="ui"><button id="prev" aria-label="Diapositive précédente">←</button><button id="pp">❚❚ Pause</button><button id="next" aria-label="Diapositive suivante">→</button><span id="count"></span><span style="flex:1"></span><span>Défilement automatique · flèches pour naviguer · F plein écran</span><button id="fs">Plein écran</button></div>
+<div id="ui"><button id="prev" aria-label="Diapositive précédente">←</button><button id="pp">❚❚ Pause</button><button id="next" aria-label="Diapositive suivante">→</button><span id="count"></span><span style="flex:1"></span><span id="help">Défilement automatique · flèches pour naviguer · F plein écran</span><button id="fs">Plein écran</button></div>
 <div id="bar"></div>
 <script>
 const S=[...document.querySelectorAll('#stage>section')];let i=0,t=null,paused=false,start=0,left=0;
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),cnt=document.getElementById('count'),pb=document.getElementById('pp');
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`;}
-addEventListener('resize',fit);fit();
+addEventListener('resize',function(){fit()});
 S.forEach(s=>{let flow=false;[...s.children].forEach(c=>{const st=getComputedStyle(c);if(st.position==='absolute'&&!flow)c.style.zIndex='-1';if(st.position!=='absolute')flow=true;});
  s.querySelectorAll('*').forEach(c=>{const p=c.parentElement;if(p&&getComputedStyle(p).display==='flex'&&getComputedStyle(p).flexDirection==='column'&&parseFloat(getComputedStyle(c).flexGrow)>0)c.style.minHeight='0'})});
 function replay(s){s.querySelectorAll('.rise,.fade').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});}
@@ -400,6 +414,52 @@ addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Esc
 let hide;addEventListener('mousemove',()=>{document.body.classList.add('ui');clearTimeout(hide);hide=setTimeout(()=>document.body.classList.remove('ui'),2500)});
 S.forEach(s=>s.querySelectorAll('video').forEach(v=>v.pause()));
 document.fonts.ready.then(()=>{S[0].classList.remove('on');i=0;show(0)});
+
+/* ---- Mode vertical (téléphone) ---- */
+var PW=720,PH=1280,PAD=48,MODE=null;
+function isPortrait(){return innerHeight>innerWidth*1.05}
+function fit(){var p=isPortrait();var ph=p?Math.round(Math.min(1600,Math.max(1100,PW*innerHeight/innerWidth))/40)*40:0;var m=p?'p'+ph:'l';if(m!==MODE){MODE=m;if(p)PH=ph;applyMode(p);}
+ var w=p?PW:1920,h=p?PH:1080,k=Math.min(innerWidth/w,innerHeight/h);stage.style.transform='scale('+k+') translate(-50%,-50%)';}
+function saveAll(){stage.querySelectorAll('*').forEach(function(e){if(e.__o===undefined)e.__o=e.getAttribute('style')});}
+function restoreAll(){stage.querySelectorAll('*').forEach(function(e){if(e.__o===undefined)return;if(e.__o===null)e.removeAttribute('style');else e.setAttribute('style',e.__o)});}
+function px(v){return v&&/px$/.test(v)?parseFloat(v):null}
+function applyMode(p){saveAll();restoreAll();document.body.classList.toggle('portrait',p);
+ stage.style.width=(p?PW:1920)+'px';stage.style.height=(p?PH:1080)+'px';
+ if(p)S.forEach(reflow);
+ if(typeof S!=='undefined'&&S[i]&&S[i].classList.contains('on'))S[i].querySelectorAll('video').forEach(function(v){v.play().catch(function(){})});}
+function reflow(s){var avail=PW-2*PAD,all=[].slice.call(s.querySelectorAll('*'));var all2=[s].concat(all);
+ // 1. fonds plein cadre et éléments épinglés
+ [].slice.call(s.children).forEach(function(c){var cs=getComputedStyle(c);if(cs.position!=='absolute')return;
+  var w=px(c.style.width)||c.offsetWidth;
+  if(c.classList.contains('bg')||c.classList.contains('shade')||c.classList.contains('shade-up')||w>=1800){c.style.left='0';c.style.top='0';c.style.width='100%';c.style.height='100%';return;}
+  var l=px(c.style.left);if(l!==null&&l+w>PW-PAD){c.style.left='auto';c.style.right=PAD+'px';}
+  if(w>avail)c.style.width=avail+'px';});
+ // 2. rangées -> colonnes, grilles -> 1 ou 2 colonnes
+ all2.forEach(function(e){var cs=getComputedStyle(e);if(e!==s&&cs.position==='absolute')return;
+  if(cs.display==='flex'&&cs.flexDirection==='row'&&e.children.length>1){e.style.flexDirection='column';e.style.alignItems='stretch';if(parseFloat(cs.columnGap)>40)e.style.gap='32px';}
+  else if(cs.display==='grid'){var n=cs.gridTemplateColumns.split(' ').filter(Boolean).length;if(n>1){var c=n>=4?2:1;e.style.gridTemplateColumns='repeat('+c+',minmax(0,1fr))';if(parseFloat(cs.columnGap)>32)e.style.gap='24px';}}});
+ // 3. largeurs fixes trop grandes, médias, groupes épinglés
+ all.forEach(function(e){var cs=getComputedStyle(e);if(cs.position==='absolute')return;
+  var tag=e.tagName;
+  if(tag==='IMG'||tag==='VIDEO'){var w=px(e.style.width),h=px(e.style.height);var a=(w&&h)?w/h:((e.videoWidth||e.naturalWidth||16)/(e.videoHeight||e.naturalHeight||9));
+   if(a<1){e.style.height='560px';e.style.width=Math.round(560*a)+'px';e.style.alignSelf='center';var pa=e.parentElement;if(pa&&pa!==s&&pa.children.length<=2){pa.style.width='auto';pa.style.height='auto';pa.style.flex='none';pa.style.alignSelf='center';}}
+   else{var inGrid=e.parentElement&&getComputedStyle(e.parentElement).display==='grid'&&e.parentElement.children.length>=3&&e.parentElement.style.gridTemplateColumns.indexOf('repeat(1')===0;e.style.width='100%';e.style.height='auto';e.style.aspectRatio=String(a);e.style.maxHeight=inGrid?'300px':'440px';if(!e.style.objectFit)e.style.objectFit='cover';}
+   e.style.flexShrink='0';return;}
+  var hasPinned=[].some.call(e.children,function(c){return getComputedStyle(c).position==='absolute'});
+  if(hasPinned&&[].some.call(e.children,function(c){return c.tagName==='IMG'||c.tagName==='VIDEO'})){[].forEach.call(e.children,function(c){if(getComputedStyle(c).position==='absolute'){c.style.left='0';c.style.top='0';c.style.width='100%';c.style.height='100%';}});return;}
+  var w2=px(e.style.width);
+  if(hasPinned&&w2&&w2>avail){var k=avail/w2;[].forEach.call(e.querySelectorAll('p'),function(q){q.style.setProperty('font-size',Math.round(parseFloat(q.classList.contains('small')?'24':getComputedStyle(q).fontSize)*1.6)+'px','important');q.style.lineHeight='1.1';});[].forEach.call(e.children,function(c){var cw=px(c.style.width),cl=px(c.style.left);if(cw&&cl!==null){c.style.width=Math.round(cw*1.25)+'px';c.style.left=Math.round(cl-cw*0.125)+'px';}});var hh=Math.max(px(e.style.height)||0,e.scrollHeight);e.style.height=hh+'px';e.style.transformOrigin='0 0';e.style.transform='scale('+k+')';e.style.marginBottom=(-(hh*(1-k)))+'px';e.style.flexShrink='0';return;}
+  if(e.offsetWidth>avail+2||(w2&&w2>avail)){e.style.width='100%';e.style.maxWidth='100%';}});
+ // 4. mise à l'échelle si le contenu dépasse
+ var k=1;for(var t=0;t<4;t++){s.style.width=(PW/k)+'px';s.style.height='auto';var h=s.scrollHeight;if(h*k<=PH+1)break;k=Math.max(0.45,PH/h*0.98);}
+ s.style.width=(PW/k)+'px';s.style.height=(PH/k)+'px';s.style.transformOrigin='0 0';s.style.transform=k<1?'scale('+k+')':'';}
+document.fonts.ready.then(function(){MODE=null;fit();});
+/* gestes tactiles */
+(function(){var x0=0,y0=0,hideT;addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY},{passive:true});
+ addEventListener('touchend',function(e){if(lb.classList.contains('open'))return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){show(dx<0?i+1:i-1);return;}
+  if(Math.abs(dx)<10&&Math.abs(dy)<10&&!e.target.closest('a,button')){document.body.classList.add('ui');clearTimeout(hideT);hideT=setTimeout(function(){document.body.classList.remove('ui')},3500);}},{passive:true});})();
+fit();
 </script>
 </body>
 </html>
