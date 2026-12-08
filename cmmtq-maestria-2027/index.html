@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>CMMTQ – Maestria 2027 · Proposition de réalisation · Chapitre 2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600&display=swap">
@@ -26,6 +27,15 @@ body.ui #ui{opacity:1}
 #count{min-width:60px;text-align:center}
 #bar{position:fixed;left:0;bottom:0;height:3px;background:#D9823F;width:0}
 
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+#lb.open{display:flex}
+#lb .box{position:relative;width:min(88vw,calc(78vh*16/9));aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#lb .box.v{width:min(88vw,calc(84vh*9/16));aspect-ratio:9/16}
+#lb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#lb .x{position:fixed;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#fff;font:26px/1 Arial,sans-serif;cursor:pointer}
+#lb .x:hover{border-color:#D9823F}
+#lb .alt{position:fixed;bottom:22px;left:0;right:0;text-align:center;font:14px 'Public Sans',Arial,sans-serif}
+#lb .alt a{color:#CFC6BA}
 
 /* deck.css */
 section { padding:128px; background:#15120F; font-family:'Public Sans', Arial, sans-serif; color:#F3EDE4; display:flex; flex-direction:column; gap:40px; }
@@ -219,6 +229,31 @@ p { font-size:30px; line-height:1.45; margin:0; color:#CFC6BA; }
 <div class="rise d4" style="display:flex; flex-direction:column; gap:8px;"><h3 style="font-size:32px;">Les images des lauréats</h3><p class="small">Photos et vidéos de leurs projets, demandées dès le formulaire de candidature, intégrées dans des gabarits animés : avant / après, chiffre clé.</p></div>
 </div>
 </section>
+<section data-dur="10" id="anim-style" class="alt">
+<div class="head rise d1">
+<p class="eyebrow">Option 2 · Le style d’animation</p>
+<h2>Des pictogrammes qui bougent</h2>
+</div>
+<div class="fade d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:40px;">
+<video class="ph" src="media/eaa6206ef492a2294e8343f4c1a61ecd.mp4" poster="media/c078223aa0371aaf861ac8b3ced89fcf.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait vert sur fond vert pâle : Big Ben se dessine"></video>
+<video class="ph" src="media/378cff4dbefc3c7ece91e7f429ad4132.mp4" poster="media/6515f1d330d0d893b5c705466cf1acc1.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait orange sur fond crème : la tour de Pise"></video>
+<video class="ph" src="media/e758bc23fe86b065b3557dd17a239ddd.mp4" poster="media/184ef869219f2f2e8bbd1d8700e2b925.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait violet sur fond lilas : une tour élancée"></video>
+</div>
+<p class="rise d3" style="width:1400px;">Un trait, deux couleurs, des gestes courts. Une banque de pictogrammes réutilisables d’une capsule à l’autre, dans les couleurs CMMTQ.</p>
+<p class="ref rise d4" style="margin-top:auto;">Exemples de style : pictogrammes animés publiés sur Dribbble. Références seulement.</p>
+</section>
+<section data-dur="15" id="anim-complexe">
+<div style="display:flex; gap:96px; align-items:center; flex:1;">
+<div class="head rise d1" style="flex:1;">
+<p class="eyebrow">Pour aller plus loin</p>
+<h2>Jusqu’où l’animation peut aller</h2>
+<p>Un exemple d’animation plus poussée, conçue par le motion designer de notre équipe : des décors, des transitions et des objets qui s’animent pour raconter un conseil en quelques secondes.</p>
+<p class="small">Pour Maestria, on resterait plus simple : ce niveau de détail demande plus de temps, donc plus de budget. C’est surtout pour montrer ce qu’un motion designer peut faire.</p>
+<p class="ref">Extrait de 14 secondes, en boucle et sans son. Énergir, « Petits conseils, gros impact : Inondation ». <a target="_blank" rel="noopener" href="https://www.instagram.com/energir/reel/DXNG5XQAARF/">Voir la vidéo complète sur Instagram</a></p>
+</div>
+<video class="ph fade d2" src="media/8137b267d96051c971b07d91adea0192.mp4" poster="media/993f4643c7d0a111e954cc2c96936858.jpg" muted loop playsinline preload="auto" style="width:463px; height:824px; object-fit:cover; border-radius:12px;" aria-label="Animation verticale au trait bleu pour Énergir : un clapet antiretour avec un tuyau où circulent des débris, puis d’autres pictogrammes de la maison"></video>
+</div>
+</section>
 <section data-dur="8" id="equipe">
 <div class="head rise d1">
 <p class="eyebrow">L’équipe proposée</p>
@@ -258,31 +293,6 @@ p { font-size:30px; line-height:1.45; margin:0; color:#CFC6BA; }
 </div>
 </div>
 <p class="ref" style="margin-top:auto;">Dans les trois options : entrevues préparées par Cédric Gavillet (présent ou non au tournage), 2 jours de tournage, 2 rondes de révisions. Taxes en sus. Fourchettes préliminaires, à préciser selon le concept retenu.</p>
-</section>
-<section data-dur="10" id="anim-style" class="alt">
-<div class="head rise d1">
-<p class="eyebrow">Option 2 · Le style d’animation</p>
-<h2>Des pictogrammes qui bougent</h2>
-</div>
-<div class="fade d2" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:40px;">
-<video class="ph" src="media/eaa6206ef492a2294e8343f4c1a61ecd.mp4" poster="media/c078223aa0371aaf861ac8b3ced89fcf.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait vert sur fond vert pâle : Big Ben se dessine"></video>
-<video class="ph" src="media/378cff4dbefc3c7ece91e7f429ad4132.mp4" poster="media/6515f1d330d0d893b5c705466cf1acc1.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait orange sur fond crème : la tour de Pise"></video>
-<video class="ph" src="media/e758bc23fe86b065b3557dd17a239ddd.mp4" poster="media/184ef869219f2f2e8bbd1d8700e2b925.jpg" muted loop playsinline preload="auto" style="width:528px; height:396px; object-fit:cover;" aria-label="Pictogramme animé au trait violet sur fond lilas : une tour élancée"></video>
-</div>
-<p class="rise d3" style="width:1400px;">Un trait, deux couleurs, des gestes courts. Une banque de pictogrammes réutilisables d’une capsule à l’autre, dans les couleurs CMMTQ.</p>
-<p class="ref rise d4" style="margin-top:auto;">Exemples de style : pictogrammes animés publiés sur Dribbble. Références seulement.</p>
-</section>
-<section data-dur="15" id="anim-complexe">
-<div style="display:flex; gap:96px; align-items:center; flex:1;">
-<div class="head rise d1" style="flex:1;">
-<p class="eyebrow">Pour aller plus loin</p>
-<h2>Jusqu’où l’animation peut aller</h2>
-<p>Un exemple d’animation plus poussée, conçue par le motion designer de notre équipe : des décors, des transitions et des objets qui s’animent pour raconter un conseil en quelques secondes.</p>
-<p class="small">Pour Maestria, on resterait plus simple : ce niveau de détail demande plus de temps, donc plus de budget. C’est surtout pour montrer ce qu’un motion designer peut faire.</p>
-<p class="ref">Extrait de 14 secondes, en boucle et sans son. Énergir, « Petits conseils, gros impact : Inondation ». <a href="https://www.instagram.com/energir/reel/DXNG5XQAARF/" target="_blank" rel="noopener">Voir la vidéo complète sur Instagram</a></p>
-</div>
-<video class="ph fade d2" src="media/8137b267d96051c971b07d91adea0192.mp4" poster="media/993f4643c7d0a111e954cc2c96936858.jpg" muted loop playsinline preload="auto" style="width:463px; height:824px; object-fit:cover; border-radius:12px;" aria-label="Animation verticale au trait bleu pour Énergir : un clapet antiretour avec un tuyau où circulent des débris, puis d’autres pictogrammes de la maison"></video>
-</div>
 </section>
 <section data-dur="14" id="budget">
 <div class="head rise d1">
@@ -331,19 +341,19 @@ p { font-size:30px; line-height:1.45; margin:0; color:#CFC6BA; }
 </div>
 <div class="grid3" style="gap:64px;">
 <div class="col rise d2"><h3>Motion design</h3>
-<p class="small"><a href="https://www.instagram.com/energir/reel/DVb-5nijnfp/" style="color:#D9823F;">Énergir · « Petits conseils, gros impact »</a><br><span style="color:#9C9388;">Instagram</span></p>
-<p class="small"><a href="https://www.instagram.com/energir/reel/DXNG5XQAARF/" style="color:#D9823F;">Énergir · « Inondation »</a><br><span style="color:#9C9388;">Instagram</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.instagram.com/energir/reel/DVb-5nijnfp/" style="color:#D9823F;">Énergir · « Petits conseils, gros impact »</a><br><span style="color:#9C9388;">Instagram</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.instagram.com/energir/reel/DXNG5XQAARF/" style="color:#D9823F;">Énergir · « Inondation »</a><br><span style="color:#9C9388;">Instagram</span></p>
 </div>
 <div class="col rise d3"><h3>Entrevues et stratégie éditoriale</h3>
-<p class="small"><a href="https://www.youtube.com/watch?v=jKH_F2Y7A6Y&t=319s" style="color:#D9823F;">TBS Education · Portrait d’étudiante</a><br><span style="color:#9C9388;">YouTube</span></p>
-<p class="small"><a href="https://www.youtube.com/watch?v=CL9v8cBzrqk&t=46s" style="color:#D9823F;">TBS Education · Executive DBA</a><br><span style="color:#9C9388;">YouTube</span></p>
-<p class="small"><a href="https://www.youtube.com/watch?v=ZlIm3hgA980" style="color:#D9823F;">APCHQ · « Les règles de sécurité sont-elles les mêmes pour tous? »</a><br><span style="color:#9C9388;">YouTube</span></p>
-<p class="small"><a href="https://www.cedricgavillet.com/etude-de-cas/otstcfq-campagne-sensibilisation" style="color:#D9823F;">OTSTCFQ · Campagne AVANTTOUT</a><br><span style="color:#9C9388;">Étude de cas</span></p>
-<p class="small"><a href="https://drive.google.com/file/d/1-Z99_cfcnLgPhoYdZohqJUtHB7gK9Wo8/view?usp=sharing" style="color:#D9823F;">Covivio</a><br><span style="color:#9C9388;">Vidéo privée : commencer à 7:00</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=jKH_F2Y7A6Y&t=319s" style="color:#D9823F;">TBS Education · Portrait d’étudiante</a><br><span style="color:#9C9388;">YouTube</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=CL9v8cBzrqk&t=46s" style="color:#D9823F;">TBS Education · Executive DBA</a><br><span style="color:#9C9388;">YouTube</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=ZlIm3hgA980" style="color:#D9823F;">APCHQ · « Les règles de sécurité sont-elles les mêmes pour tous? »</a><br><span style="color:#9C9388;">YouTube</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.cedricgavillet.com/etude-de-cas/otstcfq-campagne-sensibilisation" style="color:#D9823F;">OTSTCFQ · Campagne AVANTTOUT</a><br><span style="color:#9C9388;">Étude de cas</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://drive.google.com/file/d/1-Z99_cfcnLgPhoYdZohqJUtHB7gK9Wo8/view?usp=sharing" style="color:#D9823F;">Covivio</a><br><span style="color:#9C9388;">Vidéo privée : commencer à 7:00</span></p>
 </div>
 <div class="col rise d4"><h3>Direction photo et montage</h3>
-<p class="small"><a href="https://www.youtube.com/playlist?list=PLsMlW6U23M8m08sAYqWYR-nCVj6lnV6Jh" style="color:#D9823F;">Mérites d’architecture · Ville de Québec</a><br><span style="color:#9C9388;">YouTube, série de capsules</span></p>
-<p class="small"><a href="https://vimeo.com/share/folder/9696c156-7b61-4d50-9a18-2f5a8bdaf7a6" style="color:#D9823F;">Autres capsules</a><br><span style="color:#9C9388;">Vimeo</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLsMlW6U23M8m08sAYqWYR-nCVj6lnV6Jh" style="color:#D9823F;">Mérites d’architecture · Ville de Québec</a><br><span style="color:#9C9388;">YouTube, série de capsules</span></p>
+<p class="small"><a target="_blank" rel="noopener" href="https://vimeo.com/share/folder/9696c156-7b61-4d50-9a18-2f5a8bdaf7a6" style="color:#D9823F;">Autres capsules</a><br><span style="color:#9C9388;">Vimeo</span></p>
 </div>
 </div>
 </section>
@@ -368,7 +378,25 @@ document.getElementById('prev').onclick=()=>show(i-1);
 document.getElementById('next').onclick=()=>show(i+1);
 pb.onclick=toggle;
 document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){document.getElementById('next').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){document.getElementById('prev').click()}else if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='f'){document.getElementById('fs').click()}});
+
+const lb=document.createElement('div');lb.id='lb';lb.innerHTML='<div class="box"></div><button class="x" aria-label="Fermer">×</button><p class="alt"><a target="_blank" rel="noopener">Ouvrir dans un nouvel onglet ↗</a></p>';document.body.appendChild(lb);
+let lbWas=false;
+function embedOf(h){let u;try{u=new URL(h)}catch(e){return null}
+ const host=u.hostname.replace(/^www\./,'');
+ if(host==='youtube.com'&&u.pathname==='/watch'&&u.searchParams.get('v')){const t=parseInt(u.searchParams.get('t')||'0');return {src:`https://www.youtube.com/embed/${u.searchParams.get('v')}?autoplay=1&rel=0${t?'&start='+t:''}${location.origin.startsWith('http')?'&origin='+encodeURIComponent(location.origin):''}`,v:false}}
+ if(host==='youtube.com'&&u.pathname==='/playlist'&&u.searchParams.get('list'))return {src:`https://www.youtube.com/embed/videoseries?list=${u.searchParams.get('list')}&autoplay=1&rel=0`,v:false};
+ if(host==='youtu.be')return {src:`https://www.youtube.com/embed${u.pathname}?autoplay=1&rel=0`,v:false};
+ let m=u.pathname.match(/^\/(?:[^/]+\/)?reel\/([^/]+)/);if(host==='instagram.com'&&m)return {src:`https://www.instagram.com/reel/${m[1]}/embed`,v:true};
+ m=u.pathname.match(/^\/file\/d\/([^/]+)/);if(host==='drive.google.com'&&m)return {src:`https://drive.google.com/file/d/${m[1]}/preview`,v:false};
+ m=u.pathname.match(/^\/(\d+)$/);if(host==='vimeo.com'&&m)return {src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`,v:false};
+ return null}
+function openLb(h,e){const em=embedOf(h);if(!em)return false;if(location.protocol==='file:'&&/youtube\.com/.test(em.src))return false;e.preventDefault();lbWas=paused;if(!paused)toggle();
+ const b=lb.querySelector('.box');b.className='box'+(em.v?' v':'');b.innerHTML=`<iframe src="${em.src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+ lb.querySelector('.alt a').href=h;lb.classList.add('open');S[i].querySelectorAll('video').forEach(v=>v.pause());return true}
+function closeLb(){if(!lb.classList.contains('open'))return;lb.classList.remove('open');lb.querySelector('.box').innerHTML='';S[i].querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));if(!lbWas&&paused)toggle()}
+document.getElementById('stage').addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a)openLb(a.href,e)});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))closeLb()});
+addEventListener('keydown',e=>{if(lb.classList.contains('open')){if(e.key==='Escape')closeLb();return;}if(e.key==='ArrowRight'||e.key==='PageDown'){document.getElementById('next').click()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){document.getElementById('prev').click()}else if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='f'){document.getElementById('fs').click()}});
 let hide;addEventListener('mousemove',()=>{document.body.classList.add('ui');clearTimeout(hide);hide=setTimeout(()=>document.body.classList.remove('ui'),2500)});
 S.forEach(s=>s.querySelectorAll('video').forEach(v=>v.pause()));
 document.fonts.ready.then(()=>{S[0].classList.remove('on');i=0;show(0)});
